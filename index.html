@@ -127,7 +127,7 @@ const Q = [
  {id:'smuggle',type:'scale',title:'How confident are you that you could spot a smuggled or puppy-mill puppy?',ends:['Not at all','Completely'],
   fact:['Only 12% of Swedes feel fully confident they could tell if a dog was smuggled.','Hundstallet, Hundlivet i Sverige 2025']},
  {id:'onething',type:'text',optional:true,title:'If one thing could make life with dogs better, what would it be?',ph:'An app that... A course for... A rule that...'},
- {id:'contact',type:'contact',optional:true,title:'Up for a 10-minute chat?',lead:'We are a small team building something for dog welfare at the Hacka för hunden hackathon (2 December 2026). Leave an email or phone number if we may call you. Totally optional.'}
+ {id:'contact',type:'contact',optional:true,title:'Up for a 10-minute chat?',lead:'We are a small team working on the Dog Survey Project. Leave an email or phone number if we may call you. Totally optional.'}
 ];
 
 const ans = {}; let flagChecked = false; let cur = 0; let factShown = false;
@@ -151,7 +151,7 @@ function intro(){
   app.innerHTML = `<div class="card"><h1>What kind of dog human are you?</h1>
   <p class="lead">A 4-minute walk for anyone who lives with a dog, wants one, or just meets them. Collect a few facts that might surprise you, find out your dog-human type at the end, and help a small team build something better for dogs in Sweden.</p>
   <div class="row"><button class="btn ball" id="go">Let's go for a walk &rarr;</button></div>
-  <p class="note">Anonymous unless you choose to leave contact details. Answers are only used for our Hacka för hunden hackathon project and deleted afterwards.</p></div>`;
+  <p class="note">Anonymous unless you choose to leave contact details. Answers are only used for the Dog Survey Project and deleted afterwards.</p></div>`;
   document.getElementById('go').onclick = () => { cur = 0; render(); };
 }
 
@@ -172,7 +172,7 @@ function render(){
   } else if (q.type === 'text') {
     body = `<textarea id="txt" maxlength="600" placeholder="${esc(q.ph||'')}">${esc(a||'')}</textarea><div class="row"><button class="btn" id="next">Next &rarr;</button>${q.optional?'<button class="btn ghost" id="skip">Skip</button>':''}</div>`;
   } else if (q.type === 'contact') {
-    body = `<input type="text" id="txt" maxlength="120" autocomplete="email" placeholder="Email or phone (optional)" value="${esc(a||'')}"><div class="row"><button class="btn ball" id="next">See my result &rarr;</button></div><p class="note">Only used to contact you about this project, never shared, deleted after the hackathon.</p>`;
+    body = `<input type="text" id="txt" maxlength="120" autocomplete="email" placeholder="Email or phone (optional)" value="${esc(a||'')}"><div class="row"><button class="btn ball" id="next">See my result &rarr;</button></div><p class="note">Only used to contact you about the Dog Survey Project, never shared, deleted afterwards.</p>`;
   } else if (q.type === 'flags') {
     const sel = ans.flagsSel || [];
     body = `<div class="ad"><h3>${esc(q.ad[0])}</h3><p>${esc(q.ad[1])}</p></div><div class="opts">${q.opts.map((o,i) => {
