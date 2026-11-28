@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Kind of Dog Human?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, quick - a friend at the dog park, never a form
+   IDEA: a walk in the park - each question is one stop on the walk, the dog trots along the leash
+   PICTURE: a big hand-drawn dog head that tilts and reacts to every answer
+   COLOUR and TYPE: park green ground, tennis-ball yellow accent, collar red for alerts; Fredoka + Nunito
+   LAYOUT: one calm card column, dog above, leash progress on top, facts slide in as rewards */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7ef,#11170f);--card:light-dark(#ffffff,#1b2418);--ink:light-dark(#18210f,#eef3e6);--soft:light-dark(#5b6652,#a9b59c);--park:#2f6b3d;--park2:light-dark(#e3eedb,#24331f);--ball:#d7f24a;--red:#e4572e;--line:light-dark(#d6dfcc,#334230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(22px,4vw,30px)}
+.top{background:var(--park);color:#fff;padding:14px max(5vw,16px) 18px}
+.bar{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.leash{flex:1;height:10px;border-radius:9px;background:rgba(255,255,255,.22);position:relative}
+.leash i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--ball);transition:width .4s ease}
+.step{font-size:14px;white-space:nowrap;opacity:.9}
+.back{background:none;border:0;color:#fff;font:inherit;font-size:15px;cursor:pointer;padding:8px 4px;min-height:44px}
+.back[hidden]{visibility:hidden;display:block}
+main{max-width:720px;margin:0 auto;padding:18px max(4vw,16px) 64px}
+.dog{width:min(230px,52vw);display:block;margin:4px auto 10px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.dog.tilt{transform:rotate(-9deg)}.dog.tilt2{transform:rotate(8deg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 10px 30px -18px rgba(20,40,10,.35)}
+.lead{color:var(--soft);margin:10px 0 0}
+.opts{display:grid;gap:10px;margin:22px 0 0}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-weight:600;color:var(--ink);background:var(--park2);border:2px solid transparent;border-radius:14px;padding:13px 16px;min-height:52px;cursor:pointer;transition:transform .12s,border-color .12s}
+.opt:hover{transform:translateY(-1px);border-color:var(--park)}
+.opt:focus-visible,.btn:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.opt.on{border-color:var(--park);background:light-dark(#d2e6c4,#2f4a28)}
+.opt .tick{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--park);display:grid;place-items:center;font-size:13px}
+.opt.on .tick{background:var(--park);color:#fff}
+.opt.flag{border-color:var(--red);background:light-dark(#fde3da,#4a2219)}
+.opt.ok{border-color:var(--park)}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:22px}
+.scale .opt{justify-content:center;font-size:20px;font-family:Fredoka,sans-serif;padding:10px 0}
+.ends{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-top:6px;gap:10px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:14px;margin-top:20px}
+textarea{min-height:130px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:13px 26px;min-height:48px;cursor:pointer;background:var(--park);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ball{background:var(--ball);color:#18210f}
+.btn.ghost{background:none;color:var(--soft);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.fact{margin-top:20px;border-radius:16px;padding:16px 18px;background:light-dark(#fbffe0,#2a3210);border:2px dashed light-dark(#b9cf2a,#7d8f1c);animation:pop .35s ease}
+.fact b{font-family:Fredoka,sans-serif;font-weight:600;display:block;font-size:15px;letter-spacing:.01em;color:light-dark(#4d5a00,#d7f24a)}
+.fact small{display:block;color:var(--soft);font-size:13px;margin-top:6px}
+.ad{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:18px;background:var(--bg)}
+.ad h3{margin:0 0 6px;font-size:18px}.ad p{margin:0;color:var(--soft);font-size:15px}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.type{font-size:clamp(34px,7vw,54px);color:var(--park)}
+:root[data-theme=dark] .type{color:var(--ball)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .type{color:var(--ball)}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.stat{background:var(--park2);border-radius:14px;padding:12px 14px}
+.stat span{display:block;font-family:Fredoka,sans-serif;font-size:clamp(19px,4vw,26px);line-height:1.15}
+.stat em{font-style:normal;color:var(--soft);font-size:14px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes wag{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+.tongue{transform-origin:120px 168px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="bar"><button class="back" id="back" hidden>&larr; Back</button><div class="leash" aria-hidden="true"><i id="prog" style="width:0"></i></div><span class="step" id="step"></span></div></div>
+<main>
+<svg class="dog" id="dog" viewBox="0 0 240 230" role="img" aria-label="A friendly dog">
+  <ellipse cx="120" cy="218" rx="70" ry="8" fill="rgba(0,0,0,.12)"/>
+  <path d="M52 58c-26 6-36 52-22 92 8 22 30 20 34-4l10-62z" fill="#8a5a2b"/>
+  <path d="M188 58c26 6 36 52 22 92-8 22-30 20-34-4l-10-62z" fill="#8a5a2b"/>
+  <ellipse cx="120" cy="112" rx="74" ry="78" fill="#d39556"/>
+  <ellipse cx="120" cy="150" rx="46" ry="38" fill="#f3dcbc"/>
+  <path d="M96 38c10-12 38-12 48 0-8 6-40 6-48 0z" fill="#b9773e"/>
+  <g id="eyes"><circle cx="92" cy="104" r="10" fill="#1d1a16"/><circle cx="148" cy="104" r="10" fill="#1d1a16"/><circle cx="95" cy="100" r="3.4" fill="#fff"/><circle cx="151" cy="100" r="3.4" fill="#fff"/></g>
+  <ellipse cx="120" cy="136" rx="15" ry="11" fill="#1d1a16"/><ellipse cx="115" cy="132" rx="5" ry="3" fill="rgba(255,255,255,.4)"/>
+  <path d="M120 147v8M104 156c8 8 24 8 32 0" stroke="#1d1a16" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path class="tongue" id="tongue" d="M112 160c0 16 16 16 16 0z" fill="#e4572e"/>
+  <path d="M68 176c30 18 74 18 104 0l-4 14c-30 14-66 14-96 0z" fill="#e4572e"/>
+  <circle cx="120" cy="196" r="8" fill="#d7f24a" stroke="#18210f" stroke-width="2"/>
+</svg>
+<div id="app" aria-live="polite"></div>
+</main>
+<script>
+{
+/* ===== Google Form connection: fill in after creating the form (see setup notes) ===== */
+const FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSd-U9zhhMUchNLDza5hMQylnN8N-OFZA3gqy6YpIWzb0Q26jA/viewform', entries: { seg:'entry.1387798500', choose:'entry.1107737536', want:'entry.48478431', look:'entry.360410000', cost:'entry.876012046', costRight:'entry.2081489352', surprise:'entry.1837013953', hardest:'entry.337078983', worry:'entry.895316873', help:'entry.1289329022', conflict:'entry.1025499906', story:'entry.1132376231', giveup:'entry.682866017', why:'entry.769926262', wouldhelp:'entry.58793397', kids:'entry.418900944', kidsconf:'entry.695059269', flags:'entry.1282986230', smuggle:'entry.402411186', onething:'entry.519389636', contact:'entry.311718753', type:'entry.1855608737' } };
+/* example: { url:'https://docs.google.com/forms/d/e/XXXX/viewform', entries:{ seg:'entry.111', choose:'entry.222', ... } } */
+
+const owner = a => a.seg === 'owner' || a.seg === 'past';
+const pros = a => a.seg === 'prospect';
+const hasDogLife = a => a.seg !== 'none';
+const Q = [
+ {id:'seg',type:'single',title:'First things first: which one is you?',opts:[['owner','I have a dog'],['prospect',"I'm thinking about getting a dog"],['past','I used to have a dog'],['none',"No dog, but I meet dogs (kids, neighbours, work)"]],
+  fact:['Sweden has about 1.16 million registered dogs and 835,000 dog owners.','Jordbruksverket register 2024, via Hundstallet report 2025']},
+ {id:'choose',when:owner,type:'multi',title:'What made you pick your dog?',lead:'Pick all that fit. No wrong answers.',opts:['Love at first sight (looks, photos)','Social media or influencers',"A friend's or family member's dog","I researched the breed's needs",'Advice from a breeder or expert','A rescue matched us','It just sort of happened'],
+  fact:['37% of Swedes say social media influenced their choice of dog.','Hundstallet, Hundlivet i Sverige 2025']},
+ {id:'want',when:pros,type:'multi',title:"What's pulling you towards a dog?",lead:'Pick all that fit.',opts:['Company','Family life','Getting outside more','A hobby to share','Help with stress or loneliness']},
+ {id:'look',when:pros,type:'single',title:'Where would you start looking for your dog?',opts:['A breeder','Blocket or other ads','Social media','A rescue, like Hundstallet','Friends or family','No idea yet'],
+  fact:['84% of Swedes say they could consider adopting a dog from an organisation like Hundstallet.','Hundstallet, Hundlivet i Sverige 2025']},
+ {id:'cost',type:'cost',title:'Quick guess! What does a dog cost per month in Sweden, after the first year?',opts:['About 300 kr','About 800 kr','About 1,700 kr','About 3,000 kr'],right:2,
+  fact:['About 1,660 kr a month, after a first year of about 49,000 kr. Over a third of owners guess too low.','Svenska Kennelklubben estimate, via Hundstallet report 2025']},
+ {id:'surprise',when:owner,type:'single',title:'Did the real costs surprise you?',opts:['Way more than I expected','A bit more','About what I expected','Less than I expected']},
+ {id:'hardest',when:owner,type:'multi',title:'What was the hardest part of the first year?',lead:'Pick all that fit.',opts:['Puppy biting','Pulling on the lead','Being home alone','House training','Barking','Fear or reacting to other dogs','Finding enough time','Honestly, nothing'],
+  fact:['4 to 6 months is the most common age of dogs in Swedish rehoming ads. The puppy phase is when many owners give up.','SLU study of 990 Blocket dog ads, 2022']},
+ {id:'worry',when:pros,type:'multi',title:'What worries you most about getting a dog?',lead:'Pick all that fit.',opts:['Having enough time','Money','Choosing the right dog','Training and behaviour','Housing rules','Holidays and travel','Allergies']},
+ {id:'help',when:hasDogLife,type:'multi',title:"When you're unsure about something dog-related, where do you turn first?",lead:'Pick up to three.',max:3,opts:['Google','Facebook groups','Friends or family','The vet','A dog trainer or course','The breeder','An AI chatbot','Books or podcasts']},
+ {id:'conflict',when:owner,type:'single',title:'Have you ever got advice that contradicted other advice?',opts:['All the time','Sometimes','Rarely','Never'],
+  fact:['Owners who used punishment-based methods were more likely to report worrying behaviour than owners who rewarded with food or treats.','PDSA Animal Wellbeing Report 2024, UK']},
+ {id:'story',when:owner,type:'text',optional:true,title:"Tell us about the last time you weren't sure what to do with your dog.",lead:'What happened, and what did you do? This is the most useful answer of all, even two sentences help.',ph:'Last month our puppy...'},
+ {id:'giveup',when:owner,type:'single',title:'Honest one, no judgement here: have you ever thought about giving up a dog?',opts:['Never','Briefly, on a bad day','Yes, seriously','I did rehome a dog'],
+  fact:['You are not alone: nearly 1 in 4 Swedish owners has considered giving away or selling their dog.','Hundstallet, Hundlivet i Sverige 2025']},
+ {id:'why',when:a=>owner(a)&&a.giveup&&a.giveup!=='Never',type:'multi',title:'What was going on at the time?',lead:'Pick all that fit.',opts:['Life change (separation, baby, move, new job)','Not enough time','Money','Behaviour problems','Allergy','Housing']},
+ {id:'wouldhelp',when:a=>owner(a)&&a.giveup&&a.giveup!=='Never',type:'text',optional:true,title:'What would have made it easier to keep going?',ph:'For example: someone to walk her, a trainer I could afford...'},
+ {id:'kids',type:'single',title:'How often do children meet your dog, or dogs around you?',opts:['Every day','Every week','Now and then','Rarely or never']},
+ {id:'kidsconf',when:a=>a.kids&&a.kids!=='Rarely or never',type:'scale',title:'How sure are you that the children around you can tell when a dog wants space?',ends:['Not sure at all','Very sure']},
+ {id:'flags',type:'flags',title:'Spot the red flags!',lead:'You see this ad online. Tap everything that worries you, then check.',
+  ad:['French Bulldog puppies, 15,000 kr','7 weeks old and vaccinated. I can deliver within 2 days, meet in a car park. Swish a deposit to reserve yours!'],
+  opts:[['7 weeks old',1],['Vaccinated',0],['Delivery within 2 days',1],['Meet in a car park',1],['Deposit before you have seen the puppy',1]],
+  fact:['A puppy must not leave the breeder before 8 weeks. Meet the mother at home, be wary of quick hand-overs, and sign a written contract.','Hundstallet buying advice, 2025']},
+ {id:'smuggle',type:'scale',title:'How confident are you that you could spot a smuggled or puppy-mill puppy?',ends:['Not at all','Completely'],
+  fact:['Only 12% of Swedes feel fully confident they could tell if a dog was smuggled.','Hundstallet, Hundlivet i Sverige 2025']},
+ {id:'onething',type:'text',optional:true,title:'If one thing could make life with dogs better, what would it be?',ph:'An app that... A course for... A rule that...'},
+ {id:'contact',type:'contact',optional:true,title:'Up for a 10-minute chat?',lead:'We are a small team building something for dog welfare at the Hacka för hunden hackathon (2 December 2026). Leave an email or phone number if we may call you. Totally optional.'}
+];
+
+const ans = {}; let flagChecked = false; let cur = 0; let factShown = false;
+const app = document.getElementById('app'), dog = document.getElementById('dog');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const flow = () => Q.filter(q => !q.when || q.when(ans));
+const val = o => Array.isArray(o) ? o[0] : o;
+const lab = o => Array.isArray(o) ? o[1] : o;
+let tilt = 0;
+const react = () => { tilt++; dog.classList.remove('tilt','tilt2'); void dog.offsetWidth; dog.classList.add(tilt % 2 ? 'tilt' : 'tilt2'); };
+
+function bar(){
+  const f = flow(), inQ = cur >= 0 && cur < f.length;
+  document.getElementById('prog').style.width = (cur < 0 ? 0 : Math.min(1, cur / f.length) * 100) + '%';
+  document.getElementById('step').textContent = inQ ? `Stop ${cur + 1} of ${f.length}` : (cur < 0 ? 'About 4 minutes' : 'Done!');
+  document.getElementById('back').hidden = !(cur >= 0);
+}
+
+function intro(){
+  cur = -1; bar();
+  app.innerHTML = `<div class="card"><h1>What kind of dog human are you?</h1>
+  <p class="lead">A 4-minute walk for anyone who lives with a dog, wants one, or just meets them. Collect a few facts that might surprise you, find out your dog-human type at the end, and help a small team build something better for dogs in Sweden.</p>
+  <div class="row"><button class="btn ball" id="go">Let's go for a walk &rarr;</button></div>
+  <p class="note">Anonymous unless you choose to leave contact details. Answers are only used for our Hacka för hunden hackathon project and deleted afterwards.</p></div>`;
+  document.getElementById('go').onclick = () => { cur = 0; render(); };
+}
+
+function factHtml(q){ return q.fact ? `<div class="fact"><b>Did you know?</b>${esc(q.fact[0])}<small>Source: ${esc(q.fact[1])}</small></div>` : ''; }
+
+function render(){
+  const f = flow(); if (cur >= f.length) return result();
+  const q = f[cur]; factShown = false; bar();
+  let body = '';
+  const a = ans[q.id];
+  if (q.type === 'single' || q.type === 'cost') {
+    body = `<div class="opts">${q.opts.map((o,i) => `<button class="opt${a===val(o)?' on':''}" data-v="${esc(val(o))}" data-i="${i}"><span class="tick"></span>${esc(lab(o))}</button>`).join('')}</div>`;
+  } else if (q.type === 'multi') {
+    const sel = a || [];
+    body = `<div class="opts">${q.opts.map(o => `<button class="opt${sel.includes(o)?' on':''}" data-v="${esc(o)}" aria-pressed="${sel.includes(o)}"><span class="tick">${sel.includes(o)?'&#10003;':''}</span>${esc(o)}</button>`).join('')}</div><div class="row"><button class="btn" id="next" ${sel.length?'':'disabled'}>Next &rarr;</button></div>`;
+  } else if (q.type === 'scale') {
+    body = `<div class="scale">${[1,2,3,4,5].map(n => `<button class="opt${a===n?' on':''}" data-v="${n}">${n}</button>`).join('')}</div><div class="ends"><span>${esc(q.ends[0])}</span><span>${esc(q.ends[1])}</span></div>`;
+  } else if (q.type === 'text') {
+    body = `<textarea id="txt" maxlength="600" placeholder="${esc(q.ph||'')}">${esc(a||'')}</textarea><div class="row"><button class="btn" id="next">Next &rarr;</button>${q.optional?'<button class="btn ghost" id="skip">Skip</button>':''}</div>`;
+  } else if (q.type === 'contact') {
+    body = `<input type="text" id="txt" maxlength="120" autocomplete="email" placeholder="Email or phone (optional)" value="${esc(a||'')}"><div class="row"><button class="btn ball" id="next">See my result &rarr;</button></div><p class="note">Only used to contact you about this project, never shared, deleted after the hackathon.</p>`;
+  } else if (q.type === 'flags') {
+    const sel = ans.flagsSel || [];
+    body = `<div class="ad"><h3>${esc(q.ad[0])}</h3><p>${esc(q.ad[1])}</p></div><div class="opts">${q.opts.map((o,i) => {
+      const on = sel.includes(i); let cls = on ? ' on' : '';
+      if (flagChecked) cls = o[1] ? ' flag' : (on ? ' ok' : '');
+      return `<button class="opt${cls}" data-i="${i}" ${flagChecked?'disabled':''}><span class="tick">${on?'&#10003;':''}</span>${esc(o[0])}${flagChecked&&o[1]?' &middot; red flag':''}</button>`; }).join('')}</div>
+      <div class="row">${flagChecked?'':'<button class="btn" id="check">Check my answer</button>'}</div>`;
+  }
+  app.innerHTML = `<div class="card"><h2>${esc(q.title)}</h2>${q.lead?`<p class="lead">${esc(q.lead)}</p>`:''}${body}<div id="fx"></div></div>`;
+  wire(q);
+}
+
+function showFact(q, extra){
+  if (!q.fact && !extra) return next();
+  factShown = true;
+  document.getElementById('fx').innerHTML = (extra||'') + factHtml(q) + `<div class="row"><button class="btn" id="cont">Keep walking &rarr;</button></div>`;
+  document.getElementById('cont').onclick = next; document.getElementById('cont').focus();
+}
+
+function wire(q){
+  const opts = [...app.querySelectorAll('.opt')];
+  if (q.type === 'single' || q.type === 'scale') {
+    opts.forEach(b => b.onclick = () => {
+      ans[q.id] = q.type === 'scale' ? Number(b.dataset.v) : b.dataset.v;
+      opts.forEach(x => x.classList.toggle('on', x === b)); react();
+      if (q.fact) { if (!factShown) showFact(q); } else setTimeout(next, 280);
+    });
+  }
+  if (q.type === 'cost') {
+    opts.forEach(b => b.onclick = () => {
+      if (factShown) return;
+      const i = Number(b.dataset.i); ans.cost = q.opts[i]; ans.costRight = i === q.right ? 'yes' : 'no';
+      opts.forEach((x,k) => { x.classList.toggle('on', x === b); if (k === q.right) x.classList.add('ok'); x.disabled = true; });
+      react();
+      showFact(q, `<p class="lead"><b>${i === q.right ? 'Spot on!' : 'Close, but not quite.'}</b></p>`);
+    });
+  }
+  if (q.type === 'multi') {
+    opts.forEach(b => b.onclick = () => {
+      let sel = ans[q.id] || []; const v = b.dataset.v;
+      if (sel.includes(v)) sel = sel.filter(x => x !== v);
+      else { if (q.max && sel.length >= q.max) return; sel = [...sel, v]; }
+      ans[q.id] = sel; const on = sel.includes(v);
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.querySelector('.tick').innerHTML = on ? '&#10003;' : '';
+      document.getElementById('next').disabled = !sel.length; react();
+    });
+    document.getElementById('next').onclick = () => factShown ? next() : showFact(q);
+  }
+  if (q.type === 'text' || q.type === 'contact') {
+    const t = document.getElementById('txt');
+    document.getElementById('next').onclick = () => { ans[q.id] = t.value.trim(); next(); };
+    const sk = document.getElementById('skip'); if (sk) sk.onclick = () => { ans[q.id] = ''; next(); };
+  }
+  if (q.type === 'flags') {
+    opts.forEach(b => b.onclick = () => {
+      const i = Number(b.dataset.i); let sel = ans.flagsSel || [];
+      sel = sel.includes(i) ? sel.filter(x => x !== i) : [...sel, i]; ans.flagsSel = sel; react(); render();
+    });
+    const c = document.getElementById('check');
+    if (c) c.onclick = () => {
+      flagChecked = true; const sel = ans.flagsSel || [];
+      const found = sel.filter(i => q.opts[i][1]).length, wrong = sel.filter(i => !q.opts[i][1]).length;
+      ans.flags = `${found}/4 found` + (wrong ? `, ${wrong} false alarm` : '');
+      render(); showFact(q, `<p class="lead"><b>You found ${found} of 4 red flags.</b> ${found === 4 ? 'Sharp eyes!' : 'Tricky, right? Most people miss some.'} "Vaccinated" on its own is fine.</p>`);
+    };
+    if (flagChecked) showFact(q);
+  }
+}
+
+function next(){ cur++; const f = flow(); if (cur >= f.length) result(); else render(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+const TYPES = {
+  neighbour:['The Dog-Friendly Neighbour','You may not have a dog, but dogs (and the kids around them) are part of your world. People like you decide whether a city feels safe and kind for dogs.'],
+  planner:['The Thoughtful Planner','You are thinking before you leap, which is exactly what most dogs wish their future humans would do. The right match beats the cutest photo every time.'],
+  researcher:['The Breed Researcher','You did your homework, and it shows. People like you are the friend everyone should ask before they get a dog.'],
+  veteran:['The Puppy-Phase Survivor','You have been through the chewing, pulling and 3 a.m. whining, and you are still standing. Your experience is gold for every new owner.'],
+  heart:['The Big Heart','You followed your heart to your dog, like most people do. Your dog is lucky to have someone who cares this much.']
+};
+function typeOf(){
+  if (ans.seg === 'none') return 'neighbour';
+  if (ans.seg === 'prospect') return (ans.flags||'').startsWith('4/4') ? 'researcher' : 'planner';
+  const hard = (ans.hardest||[]).filter(x => x !== 'Honestly, nothing').length;
+  if (hard >= 2) return 'veteran';
+  if ((ans.choose||[]).some(x => /researched|breeder or expert|rescue/.test(x))) return 'researcher';
+  return 'heart';
+}
+function payload(type){
+  const row = {...ans, type, flagsSel: undefined}, fd = new URLSearchParams();
+  for (const [k, id] of Object.entries(FORM.entries)) {
+    let v = row[k]; if (v === undefined || v === null || v === '') continue;
+    if (Array.isArray(v)) v = v.join('; ');
+    fd.append(id, String(v).slice(0, 600));
+  }
+  return fd;
+}
+function formUrl(type){
+  if (!FORM.url) return '';
+  const p = payload(type); p.set('usp','pp_url');
+  return FORM.url + '?' + p.toString();
+}
+let sent = false;
+async function send(type){
+  const box = document.getElementById('sendbox'); if (!box || !FORM.url) return;
+  if (sent) { box.innerHTML = '<p class="lead"><b>Your answers are saved.</b> Thank you, from us and the dogs!</p>'; return; }
+  box.innerHTML = '<p class="lead">Saving your answers&hellip;</p>';
+  try {
+    await fetch(FORM.url.replace(/viewform$/, 'formResponse'), {method:'POST', mode:'no-cors', body: payload(type)});
+    sent = true;
+    box.innerHTML = '<p class="lead"><b>Your answers are saved.</b> Thank you, from us and the dogs!</p>';
+  } catch (e) {
+    box.innerHTML = `<a class="btn ball" href="${esc(formUrl(type))}" target="_blank" rel="noopener">Send my answers &rarr;</a><p class="note">This opens a Google Form with your answers filled in. Press Submit there to finish.</p>`;
+  }
+}
+function result(){
+  cur = flow().length; bar(); react();
+  const t = typeOf(), [name, desc] = TYPES[t];
+  app.innerHTML = `<div class="card"><p class="lead" style="margin:0">Your dog-human type</p><h1 class="type big">${esc(name)}</h1><p class="lead">${esc(desc)}</p>
+  <div class="stats"><div class="stat"><span>${esc(ans.flags ? ans.flags.split(' ')[0] : '-')}</span><em>red flags spotted</em></div><div class="stat"><span>${ans.costRight === 'yes' ? 'Nailed it' : 'Now you know'}</span><em>what a dog costs</em></div><div class="stat"><span>${flow().length}</span><em>stops on your walk</em></div></div>
+  <div class="row" id="sendbox"></div>
+  <p class="note">Facts on this walk come from Hundstallet's 2025 report, an SLU study of Blocket ads and the UK PDSA Animal Wellbeing Report.</p></div>`;
+  send(t);
+}
+
+document.getElementById('back').onclick = () => { if (cur <= 0) return intro(); cur--; render(); };
+intro();
+}
+</script>
+</body>
+</html>
